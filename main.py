@@ -1,13 +1,15 @@
-import os
+#!/usr/bin/env python3
+"""Write the one-line commit message to /output/entry.txt, deterministically."""
 
-LINE = "Rewrote the seed data so every user has a favorite color — production now has 40,000 users who all agree on blue."
+from pathlib import Path
+
+ENTRY = "Added a migration that renames every 'temp' table to 'final' — production now has 400 tables called final and everything still works."
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+def write_entry() -> None:
+    Path("/output").mkdir(parents=True, exist_ok=True)
+    Path("/output/entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
